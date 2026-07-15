@@ -1,8 +1,5 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from 'react';
+import './App.css';
 
 interface Todo {
   id: number;
@@ -15,28 +12,25 @@ const initialTodos: Todo[] = [
   { id: 3, text: "MongoDB séma létrehozása" }
 ];
 
-
 function App() {
-  const [todos, setTodos] = useState<Todo[]>(initialTodos)
-  const [inputValue, setInputValue] = useState('')
+  const [todos, setTodos] = useState<Todo[]>(initialTodos);
+  const [inputValue, setInputValue] = useState('');
 
-  const addTodo = ()=> {
+  const addTodo = () => {
     if (inputValue.trim() === '') return;
-    const newTodo: Todo = {
-      id: Date.now(),
-      text: inputValue
-    };
-
+    const newTodo: Todo = { id: Date.now(), text: inputValue };
     setTodos([...todos, newTodo]);
     setInputValue('');
   };
 
-  
+  // Új funkció a törléshez
+  const deleteTodo = (id: number) => {
+    setTodos(todos.filter(todo => todo.id !== id));
+  };
 
   return (
     <div className="app-container">
       <h1>Kecsi Teendők</h1>
-      
       <div className="input-group">
         <input 
           type="text" 
@@ -51,6 +45,7 @@ function App() {
         {todos.map((todo) => (
           <div key={todo.id} className="todo-card">
             {todo.text}
+            <button onClick={() => deleteTodo(todo.id)} style={{marginLeft: '10px'}}>X</button>
           </div>
         ))}
       </div>
@@ -58,4 +53,4 @@ function App() {
   );
 }
 
-export default App
+export default App;
