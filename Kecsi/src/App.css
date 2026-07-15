@@ -1,0 +1,18 @@
+.app-container {
+  max-width: 400px;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.todo-card {
+  background: #f4f4f4;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
